@@ -121,7 +121,6 @@ public function index() {
 
 ### 10. New line after `return view`.
 ```php
-```php
 public function index() {
     $jsonCalendar = json_encode($arrCalendar);..
     $jsonCourseCalendar = json_encode($arrCalendar);....
@@ -132,10 +131,16 @@ public function index() {
 
 # Wrong Syntax Coding
 
+### if else
 ```php
 if($student) $id_student = $student->id;
 else $id_student = 0;
 ```
+
+### Leading Whitespace
+
+### Trailing Whitespace
+
 
 # Additional Rules
 ### - Maximum Length per line is 120 characters.
