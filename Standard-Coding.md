@@ -190,10 +190,10 @@ var.successLoadUser.=.(function(responses,.dataModel).{
                         ...."<i class='fa fa-bars'></i>" +
                     ...."</button>" +
                     ...."<ul class='dropdown-menu dropdown-menu-right' role='menu'>" +
-                        ...."<li><a href='#' data-id='" + data[i].id + "' +
+                        ...."<li><a href='#' data-id='" + data[i].id + "'" +
                                     "el-event='reset-password'" +
                                     "data-model='user'>Reset Password</a>"
-                        ....</li>" +
+                        ...."</li>" +
                         ...."<li><a href='#' data-id='" + data[i].id + "' +
                                     "data-toggle='modal' data-target='#user-modal'" +
                                     "modal-event='edit'" +
