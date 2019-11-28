@@ -157,7 +157,8 @@ public.function.activate(Request.$request).{
 ```php
 if.(Auth::user()).{
 ....$tmpLocale = Auth::user()->id_language;
-....$paramCode = SystemParam::where('param_type', 'language')->where('id', $tmpLocale)->first()->param_code;
+....$paramCode = SystemParam::where('param_type', 'language')
+                 ....->where('id', $tmpLocale)->first()->param_code;
 ....$locale = $tmpLocale ? $paramCode : 'en';
 }
 ```
