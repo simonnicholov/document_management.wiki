@@ -164,6 +164,53 @@ if.(Auth::user()).{
 }
 ```
 
+```javascript
+var.successLoadUser.=.(function(responses,.dataModel).{
+....var.tableRows.=."";
+....var.data.=.responses.data;
+.
+....for(i.=.0;.i.<.data.length;.i++).{
+........data[i].university_name = data[i].university_name ? data[i].university_name : "";
+........data[i].user_roles = data[i].user_roles ? data[i].user_roles : "";
+.
+........tableRows = tableRows +
+        ...."<tr>" +
+            ...."<td style='text-align: center;'>" + (responses.from + i) + "</td>" +
+            ...."<td>" + data[i].name + "</td>" +
+            ...."<td>" + data[i].username + "</td>" +
+            ...."<td>" + data[i].email + "</td>" +
+            ...."<td>" + data[i].university_name + "</td>" +
+            ...."<td cell-format='social_account'>" + data[i].social_accounts + "</td>" +
+            ...."<td cell-format='user_role'>" + data[i].user_roles + "</td>" +
+            ...."<td style='text-align: center;'>" +
+                ...."<div class='btn-group'>" +
+                    ...."<button type='button'" +
+                                 "class='btn btn-xs btn-default dropdown-toggle'" +
+                                 "data-toggle='dropdown'>" +
+                        ...."<i class='fa fa-bars'></i>" +
+                    ...."</button>" +
+                    ...."<ul class='dropdown-menu dropdown-menu-right' role='menu'>" +
+                        ...."<li><a href='#' data-id='" + data[i].id + "' +
+                                    "el-event='reset-password'" +
+                                    "data-model='user'>Reset Password</a>"
+                        ....</li>" +
+                        ...."<li><a href='#' data-id='" + responses.data[i].id + "' +
+                                    "data-toggle='modal' data-target='#user-modal'" +
+                                    "modal-event='edit'" +
+                                    "data-json='" + responses.data[i].data_json + "'" +
+                                    "data-model='user'>Edit</a>" +
+                        ...."</li>" +
+                        ...."<li><a href='#' el-event='delete' data-id='" + responses.data[i].id + "'" +
+                                    "data-model='user'>Delete</a>" +
+                        ...."</li>" +
+                    ...."</ul>" +
+                ...."</div>" +
+            ...."</td>" +
+        ...."</tr>";
+........
+  }
+```
+
 ### 14. Define PHP variable name with snakeCase
 ```php
 $currentLevelMenu = count($menuArr[$i]->tree_code) / 2;
@@ -219,13 +266,45 @@ public function activate(Request $request)
 }
 ```
 
-### 5. Do not use variable, hard to understand
+### 5. Inline code without storing into variable, hard to understand
 ```php
 if.(Auth::user()).{
     $tmpLocale = Auth::user()->id_language;
     $locale = $tmpLocale
               ? SystemParam::where('param_type', 'language')->where('id', $tmpLocale)->first()->param_code : 'en';
 }
+```
+
+```javascript
+var successLoadUser = (function(responses, dataModel) {
+  var tableRows = "";
+
+  for(i = 0; i < responses.data.length; i++) {
+    responses.data[i].university_name = responses.data[i].university_name ? responses.data[i].university_name : "";
+    responses.data[i].user_roles = responses.data[i].user_roles ? responses.data[i].user_roles : "";
+    
+    tableRows += "<tr>" +
+                   "<td style='text-align: center;'>" + (responses.from + i) + "</td>" +
+                   "<td>" + responses.data[i].name + "</td>" +
+                   "<td>" + responses.data[i].username + "</td>" +
+                   "<td>" + responses.data[i].email + "</td>" +
+                   "<td>" + responses.data[i].university_name + "</td>" +
+                   "<td cell-format='social_account'>" + responses.data[i].social_accounts + "</td>" +
+                   "<td cell-format='user_role'>" + responses.data[i].user_roles + "</td>" +
+                   "<td style='text-align: center;'>" +
+                     "<div class='btn-group'>" +
+                       "<button type='button' class='btn btn-xs btn-default dropdown-toggle' data-toggle='dropdown'>" +
+                         "<i class='fa fa-bars'></i>" +
+                       "</button>" +
+                       "<ul class='dropdown-menu dropdown-menu-right' role='menu'>" +
+                         "<li><a href='#' data-id='" + responses.data[i].id + "' el-event='reset-password' data-model='user'>Reset Password</a></li>" +
+                         "<li><a href='#' data-toggle='modal' data-target='#user-modal' data-id='" + responses.data[i].id + "' modal-event='edit' data-json='" + responses.data[i].data_json + "' data-model='user'>Edit</a></li>" +
+                         "<li><a href='#' el-event='delete' data-id='" + responses.data[i].id + "' data-model='user'>Delete</a></li>" +
+                       "</ul>" +
+                     "</div>" +
+                   "</td>" +
+                 "</tr>";
+  }
 ```
 
 ### 6. Inconsistent define variable name
