@@ -200,7 +200,7 @@ var.successLoadUser.=.(function(responses,.dataModel).{
                                     "data-json='" + data[i].data_json + "'" +
                                     "data-model='user'>Edit</a>" +
                         ...."</li>" +
-                        ...."<li><a href='#' el-event='delete' data-id='" + data[i].id + "'" +
+                        ...."<li><a href='#' data-id='" + data[i].id + "' el-event='delete'" +
                                     "data-model='user'>Delete</a>" +
                         ...."</li>" +
                     ...."</ul>" +
