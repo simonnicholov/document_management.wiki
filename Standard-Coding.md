@@ -1,6 +1,6 @@
 # Right Syntax Coding
 
-### 1. Indent using space must be four space.
+### 1. Indent must be four space.
 ```php
 public.function.downloadFile($id)
 {
@@ -72,7 +72,7 @@ class.DashboardController.extends.Controller
 }
 ```
 
-### 5. After comma must be one space
+### 5. After comma must have one space
 ```php
 $universityList.=.University::orderBy('university_name')
                       ->where('university_code',.'<>',.'hci')
@@ -81,7 +81,7 @@ $universityList.=.University::orderBy('university_name')
                       ->get();
 ```
 
-### 6. Code after `if` must be in new line
+### 6. Code after `if` must have one space
 ```php
 if.($i->id_semester.==.$defaultSemesterList->id.&&.$i->grade_char.==.$grade).{
 ....return.true;
