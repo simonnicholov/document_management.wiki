@@ -1,8 +1,8 @@
-# Standard Coding
+# Right Syntax Coding
 
 ### 1. Indent using space must be four space.
 ```php
-public function downloadFile($id)
+public.function.downloadFile($id)
 {
 ....$course_syllabus = CourseSyllabus::find($id);
 }
@@ -33,7 +33,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Auth;
 use DB;
-
+.
 // third party library
 use Carbon\Carbon;
 .
@@ -68,6 +68,7 @@ class.DashboardController.extends.Controller
         .
         return.view('backoffice.dashboard',.$compact);
     }
+}
 ```
 
 ### 5. After comma must be one space
@@ -81,11 +82,11 @@ $universityList.=.University::orderBy('university_name')
 
 ### 6. Code after `if` must be in new line
 ```php
-if($i->id_semester == $defaultSemesterList->id && $i->grade_char == $grade).{
-    return true;
+if($i->id_semester.==.$defaultSemesterList->id.&&.$i->grade_char.==.$grade).{
+....return true;
 }
-else {
-    return false;
+else.{
+....return false;
 }
 ```
 
@@ -97,7 +98,45 @@ else {
 ....any other location as required by the application or its packages.
 */
 ```
- 
+
+### 8. No Leading Whitespace
+```php
+public function index() {
+    $jsonCalendar = json_encode($arrCalendar);
+    $jsonCourseCalendar = json_encode($arrCalendar);
+....
+    return view('calendar.index', compact('jsonCourseCalendar', 'jsonCalendar'));
+}
+```
+
+### 9. No Trailing Whitespace
+```php
+public function index() {
+    $jsonCalendar = json_encode($arrCalendar);..
+    $jsonCourseCalendar = json_encode($arrCalendar);....
+
+    return view('calendar.index', compact('jsonCourseCalendar', 'jsonCalendar'));
+}
+```
+
+### 10. New line after `return view`.
+```php
+```php
+public function index() {
+    $jsonCalendar = json_encode($arrCalendar);..
+    $jsonCourseCalendar = json_encode($arrCalendar);....
+
+    return view('calendar.index', compact('jsonCourseCalendar', 'jsonCalendar'));
+}
+```
+
+# Wrong Syntax Coding
+
+```php
+if($student) $id_student = $student->id;
+else $id_student = 0;
+```
+
 # Additional Rules
 ### - Maximum Length per line is 120 characters.
 
