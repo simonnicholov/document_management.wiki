@@ -61,9 +61,10 @@ class.DashboardController.extends.Controller
 {
     public.function.index().{
         $compact = compact(
-            'courses',.'followerCount',.'followingCount',.'friendCount',.'todo_lists',.'universityList', 
-            'programList',.'semesterList',.'courseList',.'defaultProgramList',
-            'defaultSemesterList',.'defaultCourseList',.'dataChartCategories',.'dataChartSeries'
+            'courses',.'followerCount',.'followingCount',.'friendCount',
+            'todo_lists',.'universityList',.'programList',.'semesterList',
+            'courseList',.'defaultProgramList',.'defaultSemesterList',
+            'defaultCourseList',.'dataChartCategories',.'dataChartSeries'
         );
         .
         return.view('backoffice.dashboard',.$compact);
