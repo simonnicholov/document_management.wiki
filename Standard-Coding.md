@@ -194,7 +194,7 @@ var.successLoadUser.=.(function(responses,.dataModel).{
                                     "el-event='reset-password'" +
                                     "data-model='user'>Reset Password</a>"
                         ...."</li>" +
-                        ...."<li><a href='#' data-id='" + data[i].id + "' +
+                        ...."<li><a href='#' data-id='" + data[i].id + "'" +
                                     "data-toggle='modal' data-target='#user-modal'" +
                                     "modal-event='edit'" +
                                     "data-json='" + data[i].data_json + "'" +
